@@ -3,16 +3,17 @@ import { test } from "node:test"
 import extension from "./index.ts"
 
 type AutocompleteItem = { value: string; label: string }
+type AutocompleteSuggestions = { items: AutocompleteItem[]; prefix: string }
 type AutocompleteProvider = {
   getSuggestions(
     lines: string[],
     cursorLine: number,
     cursorCol: number,
     options: { signal: AbortSignal },
-  ): Promise<{ items: AutocompleteItem[]; prefix: string } | null>
+  ): Promise<AutocompleteSuggestions | null>
 }
 
-test("merged slash autocomplete keeps the slash prefix for built-in commands", async () => {
+async function getSuggestions(line: string, current: AutocompleteSuggestions) {
   const handlers = new Map<string, (...args: unknown[]) => unknown>()
   let provider: AutocompleteProvider | undefined
 
@@ -52,10 +53,7 @@ test("merged slash autocomplete keeps the slash prefix for built-in commands", a
       ui: {
         addAutocompleteProvider: (factory: (current: unknown) => unknown) => {
           provider = factory({
-            getSuggestions: async () => ({
-              prefix: "/q",
-              items: [{ value: "/quit", label: "quit" }],
-            }),
+            getSuggestions: async () => current,
             applyCompletion: (
               lines: string[],
               cursorLine: number,
@@ -72,11 +70,44 @@ test("merged slash autocomplete keeps the slash prefix for built-in commands", a
   )
 
   assert.ok(provider)
-  const suggestions = await provider.getSuggestions(["/q"], 0, 2, {
+  return provider.getSuggestions([line], 0, line.length, {
     signal: new AbortController().signal,
+  })
+}
+
+test("merged slash autocomplete keeps the slash prefix for built-in commands", async () => {
+  const suggestions = await getSuggestions("/q", {
+    prefix: "/q",
+    items: [{ value: "/quit", label: "quit" }],
   })
 
   assert.equal(suggestions?.prefix, "/q")
-  assert.ok(suggestions?.prefix.startsWith("/"))
   assert.ok(suggestions?.items.some((item) => item.value === "/quit"))
+})
+
+test("prompt-start autocomplete keeps one native skill and the similarly named command", async () => {
+  const suggestions = await getSuggestions("/rev", {
+    prefix: "/rev",
+    items: [
+      { value: "review", label: "review" },
+      { value: "skill:review", label: "skill:review" },
+    ],
+  })
+
+  assert.deepEqual(
+    suggestions?.items.map((item) => item.value),
+    ["review", "skill:review"],
+  )
+})
+
+test("mid-prompt autocomplete keeps the inline form when both providers offer the skill", async () => {
+  const suggestions = await getSuggestions("Use /rev", {
+    prefix: "/rev",
+    items: [{ value: "skill:review", label: "skill:review" }],
+  })
+
+  assert.deepEqual(
+    suggestions?.items.map((item) => item.value),
+    ["/review"],
+  )
 })
