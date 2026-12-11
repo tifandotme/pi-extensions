@@ -2,7 +2,7 @@
 
 A collection of [pi coding agent](https://pi.dev) extensions.
 
-Wondering which packages I use myself? See my [current pi settings](https://github.com/tifandotme/dotfiles/blob/master/dot_config/pi/private_settings.json).
+Wondering which packages I use myself? See my [current pi settings](https://github.com/tifandotme/dotfiles/blob/f2b43f918897d0b8139c016d834b23d8d1dc05ac/dot_config/pi/private_settings.json).
 
 ## Packages
 
