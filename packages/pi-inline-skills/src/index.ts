@@ -344,7 +344,12 @@ function mergeAutocompleteItems(options: {
     : [...options.skillItems, ...currentItems]
   const seen = new Set<string>()
   const items = orderedItems.filter((item) => {
-    const key = `${item.label}\u0000${item.value}`
+    const value =
+      item.label.startsWith("skill:") &&
+      item.value === `/${item.label.slice("skill:".length)}`
+        ? item.label
+        : item.value
+    const key = `${item.label}\u0000${value}`
     if (seen.has(key)) return false
     seen.add(key)
     return true
