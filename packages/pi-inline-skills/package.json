@@ -1,6 +1,6 @@
 {
   "name": "@tifan/pi-inline-skills",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Inline /skill autocomplete in the pi editor.",
   "keywords": [
     "autocomplete",

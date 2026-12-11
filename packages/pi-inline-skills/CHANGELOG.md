@@ -1,5 +1,11 @@
 # @tifan/pi-inline-skills
 
+## 1.0.8
+
+### Patch Changes
+
+- [#51](https://github.com/tifandotme/pi-extensions/pull/51) [`9eb9297`](https://github.com/tifandotme/pi-extensions/commit/9eb92971943e45d304794be28ef5f8fc399b2a04) Thanks [@rubenderaeve](https://github.com/rubenderaeve)! - Fix duplicate skill entries in the slash autocomplete menu.
+
 ## 1.0.7
 
 ### Patch Changes

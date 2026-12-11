@@ -1,5 +1,11 @@
 # @tifan/pi-recap
 
+## 0.5.0
+
+### Minor Changes
+
+- [#50](https://github.com/tifandotme/pi-extensions/pull/50) [`c245959`](https://github.com/tifandotme/pi-extensions/commit/c245959a122473ef1260354cfb4ac328934564be) Thanks [@skyfallsin](https://github.com/skyfallsin)! - Add `/recap color`, `/recap spacing`, and `/recap persist` to set the recap line color, add a blank line above it, and keep it visible until your next message.
+
 ## 0.4.8
 
 ### Patch Changes
