@@ -25,18 +25,18 @@
   },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.1",
-    "@changesets/cli": "^3.0.3",
+    "@changesets/cli": "^3.2.0",
     "@earendil-works/pi-agent-core": "^0.87.1",
     "@earendil-works/pi-ai": "^0.87.1",
     "@earendil-works/pi-coding-agent": "^0.87.1",
     "@earendil-works/pi-tui": "^0.87.1",
-    "@tsconfig/node24": "24.0.5",
-    "@tsconfig/strictest": "2.0.8",
+    "@tsconfig/node24": "24.0.6",
+    "@tsconfig/strictest": "2.0.9",
     "@types/node": "^24",
-    "oxfmt": "^0.71.0",
-    "oxlint": "^1.86.0",
-    "typebox": "1.3.34",
-    "typescript": "7.0.2"
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typebox": "1.4.10",
+    "typescript": "7.1.2"
   },
   "engines": {
     "bun": ">=1.1.0"

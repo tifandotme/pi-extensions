@@ -34,7 +34,7 @@
     "test": "node --experimental-strip-types --test src/index.test.ts src/fences.test.ts"
   },
   "dependencies": {
-    "grok-mermaid": "0.2.2"
+    "grok-mermaid": "0.2.3"
   },
   "peerDependencies": {
     "@earendil-works/pi-tui": ">=0.84.0"
