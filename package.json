@@ -28,7 +28,7 @@
     "@changesets/cli": "^3.2.0",
     "@earendil-works/pi-agent-core": "^0.87.1",
     "@earendil-works/pi-ai": "^0.87.1",
-    "@earendil-works/pi-coding-agent": "^0.87.1",
+    "@earendil-works/pi-coding-agent": "^1.10.0",
     "@earendil-works/pi-tui": "^0.87.1",
     "@tsconfig/node24": "24.0.6",
     "@tsconfig/strictest": "2.0.9",
