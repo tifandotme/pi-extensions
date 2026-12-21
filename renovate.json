@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>tifandotme/renovate"],
+  "enabledManagers": ["bun", "github-actions"],
+  "packageRules": [
+    {
+      "matchManagers": ["bun"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "minor and patch"
+    },
+    {
+      "description": "One release family: the packages must move together or their types clash",
+      "matchPackageNames": ["@earendil-works/**"],
+      "groupName": "pi"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "actions"
+    }
+  ]
+}
