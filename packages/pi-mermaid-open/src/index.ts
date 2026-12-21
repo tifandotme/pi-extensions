@@ -438,7 +438,7 @@ class MermaidImageViewer implements Component {
     if (matchesKey(data, "escape") || matchesKey(data, "return")) this.done()
   }
 
-  render(width: number): string[] {
+  render(width: number): readonly string[] {
     return this.box.render(width)
   }
 
