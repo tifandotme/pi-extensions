@@ -46,12 +46,12 @@ interface TerminalSplitCompositorOptions {
 }
 
 interface PatchedRenderable {
-  render(width: number): string[]
+  render(width: number): readonly string[]
 }
 
 interface RenderPatch {
   target: PatchedRenderable
-  originalRender: (width: number) => string[]
+  originalRender: (width: number) => readonly string[]
 }
 
 interface RenderPassCluster {
@@ -613,7 +613,7 @@ export class TerminalSplitCompositor {
     target.render = () => []
   }
 
-  renderHidden(target: PatchedRenderable, width: number): string[] {
+  renderHidden(target: PatchedRenderable, width: number): readonly string[] {
     const patch = this.patchedRenders.find(
       (candidate) => candidate.target === target,
     )

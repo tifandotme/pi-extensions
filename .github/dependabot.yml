@@ -10,6 +10,9 @@ updates:
     commit-message:
       prefix: "chore(deps)"
     groups:
+      # One release family: the packages must move together or their types clash.
+      pi:
+        patterns: ["@earendil-works/*"]
       minor-and-patch:
         patterns: ["*"]
         update-types: [minor, patch]

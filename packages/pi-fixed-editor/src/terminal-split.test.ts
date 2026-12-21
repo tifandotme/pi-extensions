@@ -414,6 +414,7 @@ test("deletes Kitty images when rendering after scrolling", () => {
     clearFromCursor: () => {},
     clearScreen: () => {},
     setTitle: () => {},
+    setProgramStatus: () => {},
     setProgress: () => {},
   }
   const imageId = 42
