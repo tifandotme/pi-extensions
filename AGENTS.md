@@ -94,3 +94,19 @@ Keep each `*.test.ts` beside the source it tests in `src/`, such as `src/foo.tes
 - Keep package TypeScript under `src/`.
 - `master` is the default branch.
 - Bun is the package manager; commit `bun.lock`.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in Linear. Use Linear MCP in the Citra workspace and Citra (TIF) team; default new issues to Backlog. See `docs/agents/issue-tracker.md`.
+
+When a change replaces behavior that an open issue describes, update that issue in the same task, or ask to close it.
+
+### Triage labels
+
+Use the five default triage labels. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Use `GLOSSARY.md` for domain terms and read applicable ADRs. See `docs/agents/domain.md`.
